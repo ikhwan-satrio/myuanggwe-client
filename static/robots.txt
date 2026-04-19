@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /dashboard/
+Disallow: /transactions/
+Disallow: /wallets/
+Disallow: /categories/
+Disallow: /organizations/
+Disallow: /api/
+Disallow: /private/
+
+Sitemap: https://myuanggwe.vercel.app/sitemap.xml

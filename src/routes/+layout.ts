@@ -1,0 +1,31 @@
+import { QueryClient } from '@tanstack/svelte-query';
+import { browser } from '$app/environment';
+import { LayoutData } from '$lib/dto/response/layout';
+
+export const load = async ({ fetch, depends }) => {
+	depends('layout:data');
+
+	const queryClient = new QueryClient({
+		defaultOptions: {
+			queries: {
+				enabled: browser
+			}
+		}
+	});
+
+	try {
+		const res = await fetch('/api/layout');
+		const json = await res.json();
+		const data = new LayoutData(json);
+
+		return {
+			queryClient,
+			...data
+		};
+	} catch {
+		return {
+			queryClient,
+			...new LayoutData()
+		};
+	}
+};
