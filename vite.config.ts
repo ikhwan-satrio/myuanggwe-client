@@ -8,7 +8,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: import.meta.env.PROXY_URL, // Your backend server
+        target: import.meta.env.PROXY_URL || process.env.PROXY_URL, // Your backend server
         changeOrigin: true, // Adjusts the Host header
       }
     }
