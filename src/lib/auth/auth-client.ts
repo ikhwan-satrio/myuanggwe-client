@@ -6,5 +6,5 @@ import {
 
 export const authClient = createAuthClient({
   plugins: [usernameClient(), organizationClient()],
-  baseURL: import.meta.env.PROXY_URL
+  baseURL: "https://myuanggwe-api.vercel.app"
 });
