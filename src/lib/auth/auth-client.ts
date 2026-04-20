@@ -6,5 +6,5 @@ import {
 
 export const authClient = createAuthClient({
   plugins: [usernameClient(), organizationClient()],
-  baseURL: "https://myuanggwe-api.vercel.app"
+  baseURL: "https://myuanggwe-api.ikhwan-satrio.deno.net"
 });

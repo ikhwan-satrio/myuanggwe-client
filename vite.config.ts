@@ -8,7 +8,7 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: "https://myuanggwe-api.vercel.app", // Your backend server
+        target: "https://myuanggwe-api.ikhwan-satrio.deno.net", // Your backend server
         changeOrigin: true, // Adjusts the Host header
       }
     }
