@@ -6,5 +6,8 @@ import {
 
 export const authClient = createAuthClient({
   plugins: [usernameClient(), organizationClient()],
-  baseURL: "https://myuanggwe-api.ikhwan-satrio.deno.net"
+  baseURL: "https://myuanggwe-api.ikhwan-satrio.deno.net",
+  fetchOptions: {
+    credentials: "include"
+  }
 });
