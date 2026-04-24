@@ -3,7 +3,7 @@ import type { Session, User } from 'better-auth';
 
 export const handler: Handle = async ({ event, resolve }) => {
 	// Fetch current session from Better Auth
-	const session = await (await event.fetch("/api/users")).json() as {
+	const session = await (await event.fetch("/api/users", { credentials: "include" })).json() as {
     user: User,
     session: Session
   }

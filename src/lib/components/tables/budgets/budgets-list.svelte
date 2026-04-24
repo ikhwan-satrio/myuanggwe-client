@@ -28,7 +28,7 @@
 	const queryBudgets = createQuery(() => ({
 		queryKey: ['budgets'],
 		queryFn: async () => {
-			const res = await fetch('/api/budgets');
+			const res = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/budgets', { credentials: "include" });
 			const json = await res.json();
 			return new BudgetListResponse(json);
 		}
@@ -38,8 +38,9 @@
 	const deleteBudgetMutation = createMutation(() => ({
 		mutationKey: ['delete-budget'],
 		mutationFn: async ({ id }: { id: string }) => {
-			const res = await fetch(`/api/budgets/erased/${id}`, {
-				method: 'DELETE'
+			const res = await fetch(`https://myuanggwe-api.ikhwan-satrio.deno.net/api/budgets/erased/${id}`, {
+				method: 'DELETE',
+				credentials: "include"
 			});
 
 			const data = await res.json();

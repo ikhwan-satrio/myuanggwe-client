@@ -18,10 +18,11 @@
 			onSubmit: walletSchema
 		},
 		onSubmit: async ({ value }) => {
-			const res = await fetch('/api/wallets', {
+			const res = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/wallets', {
 				method: 'POST',
 				body: JSON.stringify(value),
-				headers: { 'Content-Type': 'application/json' }
+				headers: { 'Content-Type': 'application/json' },
+				credentials: "include"
 			}).then((res) => res.json());
 			await queryClient.invalidateQueries({ queryKey: ['wallets'] });
 			if (res.data?.message) toast.message(res.data.message);

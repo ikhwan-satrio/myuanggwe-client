@@ -22,13 +22,16 @@
 
 	type Transaction = {
 		id: string;
+		type: 'income' | 'expense' | 'transfer';
 		amount: number;
-		type: TransactionType;
-		walletId: string;
-		toWalletId: string | null;
-		categoryId: string | null;
-		description: string | null;
+		description?: string | null;
 		date: string;
+		walletId: string;
+		categoryId?: string | null;
+		toWalletId?: string | null;
+		wallet: { id: string; name: string };
+		category?: { name: string; icon?: string | null } | null;
+		toWallet?: { id: string; name: string } | null;
 	};
 
 	let {
@@ -73,10 +76,11 @@
 					payload.categoryId = value.categoryId;
 				}
 
-				const res = await fetch(`/api/transactions/edit/${transaction.id}`, {
+				const res = await fetch(`https://myuanggwe-api.ikhwan-satrio.deno.net/api/transactions/edit/${transaction.id}`, {
 					method: 'PUT',
 					body: JSON.stringify(payload),
-					headers: { 'Content-Type': 'application/json' }
+					headers: { 'Content-Type': 'application/json' },
+					credentials: "include"
 				}).then((res) => res.json());
 
 				if (res.message) {

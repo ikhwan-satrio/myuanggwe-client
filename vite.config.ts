@@ -5,16 +5,6 @@ import AutoImport from 'unplugin-auto-import/vite';
 import Components from 'unplugin-svelte-components/vite';
 
 export default defineConfig({
-  server: {
-    proxy: {
-      '/api': {
-        target: "https://myuanggwe-api.ikhwan-satrio.deno.net",
-        changeOrigin: true,
-        secure: true,
-        rewrite: (path) => path, // ✅ Kirim path apa adanya
-      }
-    }
-  },
   plugins: [
     Components({
       dirs: ['src/lib/components/ui', 'src/lib/components/utils'],

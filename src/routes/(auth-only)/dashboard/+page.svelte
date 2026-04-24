@@ -5,7 +5,7 @@
 	const dashboardQuery = createQuery(() => ({
 		queryKey: ['dashboard'],
 		queryFn: async () => {
-			const res = await fetch('/api/dashboard');
+			const res = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/dashboard', { credentials: "include" });
 			const json = await res.json();
 			return new DashboardData(json);
 		}

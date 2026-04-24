@@ -14,7 +14,7 @@ export const load = async ({ fetch, depends }) => {
   });
 
   try {
-    const res = await fetch('/api/layout');
+    const res = await fetch('/api/layout', { credentials: "include" });
     const json = await res.json();
     const data = new LayoutData(json);
 

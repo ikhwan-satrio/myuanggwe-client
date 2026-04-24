@@ -17,10 +17,11 @@
 			onChange: categorySchema
 		},
 		onSubmit: async ({ value }) => {
-			const response = await fetch('/api/categories', {
+			const response = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/categories', {
 				method: 'POST',
 				body: JSON.stringify(value),
-				headers: { 'Content-Type': 'application/json' }
+				headers: { 'Content-Type': 'application/json' },
+				credentials: "include"
 			});
 			const res = await response.json();
 			queryClient.invalidateQueries({ queryKey: ['category'] });

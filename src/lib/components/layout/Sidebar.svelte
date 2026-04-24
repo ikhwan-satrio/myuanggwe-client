@@ -34,9 +34,10 @@
 		mutationKey: ['switch-from', activeOrg],
 		mutationFn: async (id: string | null) => {
 			const orgParam = id || 'personal'; // Use 'personal' keyword for null
-			const data = await fetch(`/api/orgs/change/${orgParam}`, {
+			const data = await fetch(`https://myuanggwe-api.ikhwan-satrio.deno.net/api/orgs/change/${orgParam}`, {
 				method: 'PUT',
-				headers: { 'Content-Type': 'application/json' }
+				headers: { 'Content-Type': 'application/json' },
+				credentials: "include"
 			}).then((res) => res.json());
       
 

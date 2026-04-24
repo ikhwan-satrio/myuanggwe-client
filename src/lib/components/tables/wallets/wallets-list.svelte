@@ -17,8 +17,9 @@
 	const deleteWalletMutation = createMutation(() => ({
 		mutationKey: ['delete-wallet'],
 		mutationFn: async ({ id }: { id: string }) => {
-			const res = await fetch(`/api/wallets/erased/${id}`, {
-				method: 'DELETE'
+			const res = await fetch(`https://myuanggwe-api.ikhwan-satrio.deno.net/api/wallets/erased/${id}`, {
+				method: 'DELETE',
+				credentials: "include"
 			});
 			const data = await res.json();
 			if (data?.message) toast.message(data.message);
@@ -31,7 +32,7 @@
 	const walletsQuery = createQuery(() => ({
 		queryKey: ['wallets'],
 		queryFn: async () => {
-			const res = await fetch('/api/wallets');
+			const res = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/wallets', { credentials: "include" });
 			const json = await res.json();
 			return new WalletListResponse(json);
 		}

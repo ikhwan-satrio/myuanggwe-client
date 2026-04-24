@@ -2,6 +2,8 @@
 	import { budgetSchema } from '$lib/schemas';
 	import { toast } from 'svelte-sonner';
 
+	type Category = { id: string; name: string; type: string; icon?: string | null };
+
 	let { budget, open = $bindable(false) } = $props();
 
 	const queryClient = useQueryClient();
@@ -9,8 +11,8 @@
 	// Query categories
 	const categoriesQuery = createQuery(() => ({
 		queryKey: ['categories'],
-		queryFn: async () => {
-			const { data } = await fetch('/api/categories').then((res) => res.json());
+		queryFn: async (): Promise<{ categoryList: Category[] }> => {
+			const { data } = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/categories', { credentials: "include" }).then((res) => res.json());
 			return data;
 		}
 	}));
@@ -27,10 +29,11 @@
 		},
 		onSubmit: async ({ value }) => {
 			try {
-				const res = await fetch(`/api/budgets/${budget.id}`, {
+				const res = await fetch(`https://myuanggwe-api.ikhwan-satrio.deno.net/api/budgets/${budget.id}`, {
 					method: 'PUT',
 					body: JSON.stringify(value),
-					headers: { 'Content-Type': 'application/json' }
+					headers: { 'Content-Type': 'application/json' },
+					credentials: "include"
 				}).then((res) => res.json());
 
 				if (res.data?.message) {
@@ -55,10 +58,10 @@
 
 	// Derived values for selects
 	let selectedCategory = $derived(
-		categories.find((c) => c.id === stores.current.values.categoryId)?.name || 'Pilih Kategori'
+		categories.find((c: Category) => c.id === stores.current.values.categoryId)?.name || 'Pilih Kategori'
 	);
 
-	let expenseCategories = $derived(categories.filter((c) => c.type === 'expense'));
+	let expenseCategories = $derived(categories.filter((c: Category) => c.type === 'expense'));
 
 	const periodOptions = [
 		{ value: 'monthly', label: 'Bulanan (Monthly)' },

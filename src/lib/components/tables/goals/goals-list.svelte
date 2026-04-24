@@ -12,7 +12,7 @@
 	const goals = createQuery(() => ({
 		queryKey: ['goals'],
 		queryFn: async () => {
-			const res = await fetch('/api/goals');
+			const res = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/goals', { credentials: "include" });
 			const json = await res.json();
 			const data = new GoalListResponse(json);
 			return data.goalList;
@@ -21,8 +21,9 @@
 
 	const deleteGoal = createMutation(() => ({
 		mutationFn: async (id: string) => {
-			const res = await fetch(`/api/goals/erased/${id}`, {
-				method: 'DELETE'
+			const res = await fetch(`https://myuanggwe-api.ikhwan-satrio.deno.net/api/goals/erased/${id}`, {
+				method: 'DELETE',
+				credentials: "include"
 			});
 			if (!res.ok) throw new Error('Failed to delete goal');
 		},
@@ -34,10 +35,11 @@
 
 	const allocateFunds = createMutation(() => ({
 		mutationFn: async ({ id, amount }: { id: string; amount: number }) => {
-			const res = await fetch(`/api/goals/allocate/${id}`, {
+			const res = await fetch(`https://myuanggwe-api.ikhwan-satrio.deno.net/api/goals/allocate/${id}`, {
 				method: 'PUT',
 				body: JSON.stringify({ amount }),
-				headers: { 'Content-Type': 'application/json' }
+				headers: { 'Content-Type': 'application/json' },
+				credentials: "include"
 			});
 			if (!res.ok) throw new Error('Failed to allocate funds');
 		},

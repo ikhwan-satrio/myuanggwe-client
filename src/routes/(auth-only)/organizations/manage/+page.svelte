@@ -10,7 +10,7 @@
 	const manageQuery = createQuery(() => ({
 		queryKey: ['manage-orgs'],
 		queryFn: async () => {
-			const res = await fetch('/api/manage-orgs');
+			const res = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/manage-orgs', { credentials: "include" });
 			const data = await res.json();
 			return data;
 		}
@@ -18,8 +18,9 @@
 
 	const removeMember = createMutation(() => ({
 		mutationFn: async (id: string) => {
-			const res = await fetch(`/api/manage-orgs/members/${id}`, {
-				method: 'DELETE'
+			const res = await fetch(`https://myuanggwe-api.ikhwan-satrio.deno.net/api/manage-orgs/members/${id}`, {
+				method: 'DELETE',
+				credentials: "include"
 			});
 			const data = await res.json();
 			return data;
@@ -36,10 +37,11 @@
 
 	const updateRole = createMutation(() => ({
 		mutationFn: async ({ id, role }: { id: string; role: string }) => {
-			const res = await fetch(`/api/manage-orgs/members/${id}/role`, {
+			const res = await fetch(`https://myuanggwe-api.ikhwan-satrio.deno.net/api/manage-orgs/members/${id}/role`, {
 				method: 'PUT',
 				body: JSON.stringify({ role }),
-				headers: { 'Content-Type': 'application/json' }
+				headers: { 'Content-Type': 'application/json' },
+				credentials: "include"
 			});
 			const data = await res.json();
 			return data;
@@ -55,8 +57,9 @@
 
 	const deleteOrg = createMutation(() => ({
 		mutationFn: async () => {
-			const res = await fetch('/api/manage-orgs', {
-				method: 'DELETE'
+			const res = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/manage-orgs', {
+				method: 'DELETE',
+				credentials: "include"
 			});
 			const data = await res.json();
 

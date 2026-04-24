@@ -13,10 +13,11 @@
 			onSubmit: inviteSchema
 		},
 		onSubmit: async ({ value }) => {
-			const { data } = await fetch('/api/organizations/invite', {
+			const { data } = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/organizations/invite', {
 				method: 'POST',
 				body: JSON.stringify(value),
-				headers: { 'Content-Type': 'application/json' }
+				headers: { 'Content-Type': 'application/json' },
+				credentials: "include"
 			}).then((res) => res.json());
 
 			if (data?.success) {

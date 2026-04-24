@@ -29,7 +29,7 @@
 	const queryTransactions = createQuery(() => ({
 		queryKey: ['transactions'],
 		queryFn: async () => {
-			const json = await fetch('/api/transactions').then((r) => r.json());
+			const json = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/transactions', { credentials: "include" }).then((r) => r.json());
 			return new TransactionListResponse(json);
 		}
 	}));
@@ -37,20 +37,21 @@
 	const queryWallets = createQuery(() => ({
 		queryKey: ['wallets'],
 		queryFn: async (): Promise<{ walletList: Wallet[] }> =>
-			fetch('/api/wallets').then((r) => r.json())
+			fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/wallets', { credentials: "include" }).then((r) => r.json())
 	}));
 
 	const queryCategories = createQuery(() => ({
 		queryKey: ['categories'],
 		queryFn: async (): Promise<{ categoryList: Category[] }> =>
-			fetch('/api/categories').then((r) => r.json())
+			fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/categories', { credentials: "include" }).then((r) => r.json())
 	}));
 
 	const deleteTransactionsMutation = createMutation(() => ({
 		mutationKey: ['delete-transactions'],
 		mutationFn: async ({ id }: { id: string }) => {
-			const data = await fetch(`/api/transactions/erase/${id}`, {
-				method: 'DELETE'
+			const data = await fetch(`https://myuanggwe-api.ikhwan-satrio.deno.net/api/transactions/erase/${id}`, {
+				method: 'DELETE',
+				credentials: "include"
 			}).then((r) => r.json());
 			if (data?.message) toast.success(data.message);
 		},

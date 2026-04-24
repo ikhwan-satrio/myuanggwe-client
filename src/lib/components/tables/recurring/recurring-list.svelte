@@ -26,7 +26,7 @@
 	const queryRecurring = createQuery(() => ({
 		queryKey: ['recurring-transactions'],
 		queryFn: async () => {
-			const res = await fetch('/api/recurring');
+			const res = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/recurring', { credentials: "include" });
 			const json = await res.json();
 			return new RecurringListResponse(json);
 		}
@@ -36,8 +36,9 @@
 	const deleteRecurringMutation = createMutation(() => ({
 		mutationKey: ['delete-recurring'],
 		mutationFn: async ({ id }: { id: string }) => {
-			const res = await fetch(`/api/recurring/erased/${id}`, {
-				method: 'DELETE'
+			const res = await fetch(`https://myuanggwe-api.ikhwan-satrio.deno.net/api/recurring/erased/${id}`, {
+				method: 'DELETE',
+				credentials: "include"
 			});
 			const data = await res.json();
 			if (data?.message) toast.success(data.message);

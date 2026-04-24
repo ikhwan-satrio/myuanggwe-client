@@ -2,27 +2,30 @@
 	import { recurringTransactionSchema } from '$lib/schemas';
 	import { toast } from 'svelte-sonner';
 
+	type Wallet = { id: string; name: string; type: string; balance: number };
+	type Category = { id: string; name: string; type: string; icon?: string | null };
+
 	let { open = $bindable(false) } = $props();
 
 	const queryClient = useQueryClient();
 
-	const walletsQuery = createQuery({
+	const walletsQuery = createQuery(() => ({
 		queryKey: ['wallets'],
-		queryFn: async () => {
-			const { data, error } = await fetch('/api/wallets').then((res) => res.json());
+		queryFn: async (): Promise<{ walletList: Wallet[] }> => {
+			const { data, error } = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/wallets', { credentials: "include" }).then((res) => res.json());
 			if (error) throw error;
 			return data;
 		}
-	});
+	}));
 
-	const categoriesQuery = createQuery({
+	const categoriesQuery = createQuery(() => ({
 		queryKey: ['categories'],
-		queryFn: async () => {
-			const { data, error } = await fetch('/api/categories').then((res) => res.json());
+		queryFn: async (): Promise<{ categoryList: Category[] }> => {
+			const { data, error } = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/categories', { credentials: "include" }).then((res) => res.json());
 			if (error) throw error;
 			return data;
 		}
-	});
+	}));
 
 	const recurringForm = createForm(() => ({
 		defaultValues: {
@@ -41,10 +44,11 @@
 		},
 		onSubmit: async ({ value }) => {
 			try {
-				const res = await fetch('/api/recurring', {
+				const res = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/recurring', {
 					method: 'POST',
 					body: JSON.stringify(value),
-					headers: { 'Content-Type': 'application/json' }
+					headers: { 'Content-Type': 'application/json' },
+					credentials: "include"
 				}).then((res) => res.json());
 				if (res.data?.success) {
 					toast.success(res.data.message);
@@ -79,14 +83,14 @@
 	] as const;
 
 	let selectedWallet = $derived(
-		wallets.find((w) => w.id === recurringForm.state.values.walletId)?.name || 'Pilih Dompet'
+		wallets.find((w: Wallet) => w.id === recurringForm.state.values.walletId)?.name || 'Pilih Dompet'
 	);
 	let selectedToWallet = $derived(
-		wallets.find((w) => w.id === recurringForm.state.values.toWalletId)?.name ||
+		wallets.find((w: Wallet) => w.id === recurringForm.state.values.toWalletId)?.name ||
 			'Pilih Dompet Tujuan'
 	);
 	let selectedCategory = $derived(
-		categories.find((c) => c.id === recurringForm.state.values.categoryId)?.name || 'Pilih Kategori'
+		categories.find((c: Category) => c.id === recurringForm.state.values.categoryId)?.name || 'Pilih Kategori'
 	);
 </script>
 
@@ -243,7 +247,7 @@
 								{selectedCategory}
 							</Select.Trigger>
 							<Select.Content>
-								{#each categories.filter((c) => c.type === recurringForm.state.values.type) as category (category.id)}
+								{#each categories.filter((c: Category) => c.type === recurringForm.state.values.type) as category (category.id)}
 									<Select.Item value={category.id} label={category.name}>
 										{category.name}
 									</Select.Item>

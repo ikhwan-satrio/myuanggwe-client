@@ -2,14 +2,16 @@
 	import { financialGoalSchema } from '$lib/schemas';
 	import { toast } from 'svelte-sonner';
 
+	type Wallet = { id: string; name: string; type: string; balance: number };
+
 	let { open = $bindable(false) } = $props();
 
 	const queryClient = useQueryClient();
 
 	const walletsQuery = createQuery(() => ({
 		queryKey: ['wallets'],
-		queryFn: async () => {
-			const { data, error } = await fetch('/api/wallets').then((res) => res.json());
+		queryFn: async (): Promise<{ walletList: Wallet[] }> => {
+			const { data, error } = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/wallets', { credentials: "include" }).then((res) => res.json());
 			if (error) throw error;
 			return data;
 		}
@@ -29,10 +31,11 @@
 		onSubmit: async ({ value }) => {
 			try {
 				//@ts-ignore
-				const res = await fetch('/api/goals', {
+				const res = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/goals', {
 					method: 'POST',
 					body: JSON.stringify(value),
-					headers: { 'Content-Type': 'application/json' }
+					headers: { 'Content-Type': 'application/json' },
+					credentials: "include"
 				}).then((res) => res.json());
 				if (res.data?.success) {
 					toast.success(res.data.message);
@@ -53,7 +56,7 @@
 	let isLoadingData = $derived(walletsQuery.isLoading);
 
 	let selectedWallet = $derived(
-		wallets.find((w) => w.id === goalForm.state.values.walletId)?.name || 'Pilih Dompet Sumber'
+		wallets.find((w: Wallet) => w.id === goalForm.state.values.walletId)?.name || 'Pilih Dompet Sumber'
 	);
 </script>
 

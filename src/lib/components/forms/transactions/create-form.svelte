@@ -14,13 +14,13 @@
 	const walletsQuery = createQuery(() => ({
 		queryKey: ['wallets'],
 		queryFn: async (): Promise<{ walletList: Wallet[] }> =>
-			fetch('/api/wallets').then((res) => res.json())
+			fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/wallets', { credentials: "include" }).then((res) => res.json())
 	}));
 
 	const categoriesQuery = createQuery(() => ({
 		queryKey: ['categories'],
 		queryFn: async (): Promise<{ categoryList: Category[] }> =>
-			fetch('/api/categories').then((res) => res.json())
+			fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/categories', { credentials: "include" }).then((res) => res.json())
 	}));
 
 	const transactionForm = createForm(() => ({
@@ -53,10 +53,11 @@
 					payload.categoryId = value.categoryId;
 				}
 
-				const res = await fetch('/api/transactions/create', {
+				const res = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/transactions/create', {
 					method: 'POST',
 					body: JSON.stringify(payload),
-					headers: { 'Content-Type': 'application/json' }
+					headers: { 'Content-Type': 'application/json' },
+					credentials: "include"
 				}).then((res) => res.json());
 
 				if (res.message) {

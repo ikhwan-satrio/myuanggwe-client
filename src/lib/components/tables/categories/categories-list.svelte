@@ -9,7 +9,7 @@
 	const categoryQuery = createQuery(() => ({
 		queryKey: ['category'],
 		queryFn: async () => {
-			const res = await fetch('/api/categories');
+			const res = await fetch('https://myuanggwe-api.ikhwan-satrio.deno.net/api/categories', { credentials: "include" });
 			const json = await res.json();
 			return new CategoryListResponse(json);
 		}
@@ -18,8 +18,9 @@
 	const deleteCategoryMutation = createMutation(() => ({
 		mutationKey: ['delete-category'],
 		mutationFn: async ({ id }: { id: string }) => {
-			const res = await fetch(`/api/categories/erased/${id}`, {
-				method: 'DELETE'
+			const res = await fetch(`https://myuanggwe-api.ikhwan-satrio.deno.net/api/categories/erased/${id}`, {
+				method: 'DELETE',
+				credentials: "include"
 			});
 			const data = await res.json();
 			if (data?.message) toast.message(data.message);
