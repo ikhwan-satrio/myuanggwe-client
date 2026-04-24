@@ -9,5 +9,5 @@ export const authClient = createAuthClient({
   baseURL: "https://myuanggwe-api.ikhwan-satrio.deno.net",
   fetchOptions: {
     credentials: "include"
-  }
+  },
 });
