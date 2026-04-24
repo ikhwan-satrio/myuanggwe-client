@@ -8,8 +8,10 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: "https://myuanggwe-api.ikhwan-satrio.deno.net", // Your backend server
-        changeOrigin: true, // Adjusts the Host header
+        target: "https://myuanggwe-api.ikhwan-satrio.deno.net",
+        changeOrigin: true,
+        secure: true,
+        rewrite: (path) => path, // ✅ Kirim path apa adanya
       }
     }
   },
