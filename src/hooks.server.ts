@@ -1,9 +1,9 @@
 import { redirect, type Handle } from '@sveltejs/kit';
 import type { Session, User } from 'better-auth';
 
-export const handler: Handle = async ({ event, resolve }) => {
+export const handle: Handle = async ({ event, resolve }) => {
   // Fetch current session from Better Auth
-  const session = await (await event.fetch("'https://myuanggwe-api.ikhwan-satrio.deno.net/api/layout", { credentials: "include" })).json() as {
+  const session = await (await event.fetch("https://myuanggwe-api.ikhwan-satrio.deno.net/api/layout", { credentials: "include" })).json() as {
     user: User,
     session: Session
   }

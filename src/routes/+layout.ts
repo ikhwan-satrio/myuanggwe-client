@@ -8,7 +8,10 @@ export const load = async ({ fetch, depends }) => {
   const queryClient = new QueryClient({
     defaultOptions: {
       queries: {
-        enabled: browser
+        enabled: browser,
+        retry: 2,
+        retryDelay: 1000,
+        staleTime: 30000,   // ✅ Cache 30 detik
       }
     }
   });
